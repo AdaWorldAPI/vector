@@ -109,6 +109,7 @@ members = [
   "lib/file-source-common",
   "lib/k8s-e2e-tests",
   "lib/k8s-test-framework",
+  "lib/lance-graph-sink",
   "lib/loki-logproto",
   "lib/opentelemetry-proto",
   "lib/prometheus-parser",
@@ -298,6 +299,7 @@ vector-config-macros.workspace = true
 vector-vrl-functions = { workspace = true, features = ["vrl-metrics"] }
 vector-vrl-metrics = { path = "lib/vector-vrl/metrics" }
 datadog-proto = { path = "lib/datadog-proto", optional = true }
+lance-graph-sink = { path = "lib/lance-graph-sink", optional = true }
 loki-logproto = { path = "lib/loki-logproto", optional = true }
 
 # Tokio / Futures
@@ -546,6 +548,11 @@ winresource = { version = "0.1.34", default-features = false }
 openssl-src = { version = "300", default-features = false, features = ["force-engine", "legacy"] }
 
 [dev-dependencies]
+lance-graph-contract = { git = "https://github.com/AdaWorldAPI/lance-graph", rev = "4ca296929ea22d50345b1cded49071558a70aec7" }
+lance-graph-dt64 = { git = "https://github.com/AdaWorldAPI/lance-graph", rev = "4ca296929ea22d50345b1cded49071558a70aec7" }
+lance-graph-intake = { git = "https://github.com/AdaWorldAPI/lance-graph", rev = "4ca296929ea22d50345b1cded49071558a70aec7" }
+lance-graph-vector = { git = "https://github.com/AdaWorldAPI/lance-graph", rev = "4ca296929ea22d50345b1cded49071558a70aec7" }
+lance-graph-vrl = { git = "https://github.com/AdaWorldAPI/lance-graph", rev = "4ca296929ea22d50345b1cded49071558a70aec7" }
 approx = "0.5.1"
 assert_cmd = { version = "2.0.17", default-features = false }
 base64.workspace = true
@@ -575,6 +582,11 @@ vrl.workspace = true
 wiremock = "0.6.4"
 # `zdict_builder` exposes dictionary training, used only to build test fixtures.
 zstd = { workspace = true, features = ["zdict_builder"] }
+
+# lance-graph reads Vector's events as `vrl::value::Value`. Both sides must name one `vrl`: our fork, at the
+# revision `Cargo.lock` held for upstream `main`.
+[patch."https://github.com/vectordotdev/vrl.git"]
+vrl = { git = "https://github.com/AdaWorldAPI/vrl.git", rev = "7738f74e039df4d92ee5370d1f0d7d522f73e97a" }
 
 [patch.crates-io]
 # The `heim` crates depend on `ntapi` 0.3.7 on Windows, but that version has an
@@ -1018,6 +1030,8 @@ sinks-influxdb = []
 sinks-kafka = ["dep:rdkafka"]
 sinks-keep = []
 sinks-mezmo = []
+# Opt-in: only a program that runs Vector as a library can hand the sink its table.
+sinks-lance_graph = ["dep:lance-graph-sink"]
 sinks-loki = ["loki-logproto"]
 sinks-mqtt = ["dep:rumqttc"]
 sinks-nats = ["dep:async-nats", "dep:nkeys"]

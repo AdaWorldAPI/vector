@@ -1,0 +1,33 @@
+[package]
+name = "lance-graph-sink"
+version.workspace = true
+authors = ["Vector Contributors <vector@datadoghq.com>"]
+edition = "2024"
+# lance-graph's; Vector without this crate keeps its own.
+rust-version = "1.99.0"
+publish = false
+license = "MPL-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+arrow = { version = "60.2.0", default-features = false }
+async-trait.workspace = true
+futures.workspace = true
+lance-graph-vector = { git = "https://github.com/AdaWorldAPI/lance-graph", rev = "4ca296929ea22d50345b1cded49071558a70aec7" }
+parquet = { version = "60.2.0", default-features = false, features = ["arrow", "snap", "zstd"] }
+snafu.workspace = true
+vector-common = { path = "../vector-common" }
+vector-core = { path = "../vector-core", default-features = false }
+
+[dev-dependencies]
+bytes.workspace = true
+lance-graph-contract = { git = "https://github.com/AdaWorldAPI/lance-graph", rev = "4ca296929ea22d50345b1cded49071558a70aec7" }
+lance-graph-dt64 = { git = "https://github.com/AdaWorldAPI/lance-graph", rev = "4ca296929ea22d50345b1cded49071558a70aec7" }
+lance-graph-intake = { git = "https://github.com/AdaWorldAPI/lance-graph", rev = "4ca296929ea22d50345b1cded49071558a70aec7" }
+lance-graph-vrl = { git = "https://github.com/AdaWorldAPI/lance-graph", rev = "4ca296929ea22d50345b1cded49071558a70aec7" }
+opentelemetry-proto = { path = "../opentelemetry-proto" }
+tokio = { workspace = true, features = ["macros", "rt"] }
+vector-vrl-functions.workspace = true
+vrl.workspace = true

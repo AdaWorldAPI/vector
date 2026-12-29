@@ -6,3 +6,10 @@
 
 # Vendored crates are local packages, which are skipped unless they are included.
 "datadog-agent-metrics-v3" = { include = true }
+
+# lance-graph is Apache-2.0; these crates lack the licence field at the revision used here.
+"lance-graph-dt64" = { license = "Apache-2.0" }
+"lance-graph-intake" = { license = "Apache-2.0" }
+"lance-graph-mask-risc" = { license = "Apache-2.0" }
+"lance-graph-pg-row" = { license = "Apache-2.0" }
+"lance-graph-quack" = { license = "Apache-2.0" }
